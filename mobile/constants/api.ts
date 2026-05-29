@@ -14,7 +14,12 @@ const MANUAL_FALLBACK_IP = '172.20.10.3';
 const PORT = '5000';
 
 const getBaseUrl = () => {
-  // 1. If running on web, always use localhost
+  // 1. If an environment variable is set (like in EAS Production builds), always use it
+  if (process.env.EXPO_PUBLIC_API_URL) {
+    return process.env.EXPO_PUBLIC_API_URL;
+  }
+
+  // 2. If running on web without env var, use localhost
   if (Platform.OS === 'web') {
     return `http://localhost:${PORT}`;
   }
